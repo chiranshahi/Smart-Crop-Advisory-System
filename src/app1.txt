@@ -1,0 +1,96 @@
+import React, { useState } from "react";
+import axios from "axios";
+
+function App() {
+  const [formData, setFormData] = useState({ N: "", P: "", K: "", ph: "", city: "" });
+  const [prediction, setPrediction] = useState(null);
+  const [weather, setWeather] = useState(null);
+  const [prices, setPrices] = useState(null);
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await axios.post("http://127.0.0.1:5000/predict", formData, {
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (res.data.error) {
+        setPrediction(res.data.error);
+        return;
+      }
+
+      setPrediction(res.data.prediction);
+      setWeather(res.data.weather);
+
+      const handleSubmit = async (e) => {
+  e.preventDefault();
+  try {
+    const res = await axios.post("http://127.0.0.1:5000/predict", formData, {
+      headers: { "Content-Type": "application/json" },
+    });
+
+    if (res.data.error) {
+      setPrediction(res.data.error);
+      return;
+    }
+
+    setPrediction(res.data.prediction);
+    setWeather(res.data.weather);
+
+    // Fetch real crop prices from backend
+    const priceRes = await axios.get(`http://127.0.0.1:5000/prices/${res.data.prediction}`);
+    setPrices(priceRes.data.prices);
+  } catch (err) {
+    setPrediction("Error connecting to backend");
+  }
+};
+
+  return (
+    <div style={{ maxWidth: "600px", margin: "auto", padding: "20px" }}>
+      <h1>🌱 Crop Recommendation System</h1>
+      <form onSubmit={handleSubmit}>
+        <input type="number" name="N" placeholder="Nitrogen (N)" onChange={handleChange} required /><br />
+        <input type="number" name="P" placeholder="Phosphorus (P)" onChange={handleChange} required /><br />
+        <input type="number" name="K" placeholder="Potassium (K)" onChange={handleChange} required /><br />
+        <input type="number" step="any" name="ph" placeholder="Soil pH" onChange={handleChange} required /><br />
+        <input type="text" name="city" placeholder="City (e.g., Indore)" onChange={handleChange} required /><br />
+        <button type="submit">Predict Crop</button>
+      </form>
+
+      {prediction && (
+        <div style={{ marginTop: "20px" }}>
+          <h3>Recommended Crop: {prediction}</h3>
+        </div>
+      )}
+
+      {weather && (
+        <div style={{ marginTop: "20px" }}>
+          <h4>🌤 Weather in {formData.city}</h4>
+          <p>Temperature: {weather.temperature} °C</p>
+          <p>Humidity: {weather.humidity} %</p>
+          <p>Rainfall (last 1h): {weather.rainfall} mm</p>
+        </div>
+      )}
+
+      {prices && (
+  <div style={{ marginTop: "20px" }}>
+    <h4>💰 Market Prices for {prediction}</h4>
+    <ul>
+      {prices.map((p, idx) => (
+        <li key={idx}>
+          {p.market}, {p.state} → Modal: ₹{p.modal_price}/quintal (Min: ₹{p.min_price}, Max: ₹{p.max_price})
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+</div>
+)
+}
+
+
+export default App;

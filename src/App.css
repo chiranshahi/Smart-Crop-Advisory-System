@@ -1,0 +1,218 @@
+/* General page layout */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Main Landing Page */
+.landing-page {
+  font-family: "Segoe UI", sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  background: url("background.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+  padding: 20px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #ccc;
+}
+
+.project-name {
+  font-size: 65px;
+  font-weight: 600;
+  text-shadow: -7px -1px 7px black;
+}
+
+/* Sign In Button */
+.signin-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 22px 32px;
+  font-size: 14px;
+  border-radius: 57px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.signin-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Description Section */
+.description {
+  background-color: #fff;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 8px;
+  position: relative;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+}
+
+.description p {
+  font-size: 20px;
+}
+
+/* Bot Button */
+.bot {
+  font-size: 20px;
+  background-color: bisque;
+  position: fixed;
+  top: 108px;
+  right: 1px;
+  border-radius: 32px;
+  padding: 18px 22px;
+}
+
+/* Steps Section */
+.steps {
+  display: flex;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 40px;
+}
+
+.step-card {
+  background: #1b1b1b;
+  color: #fff;
+  border-radius: 196px;
+  padding: 70px;
+  box-shadow: 0 0 15px rgba(0, 255, 150, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-5px);
+}
+
+.step-card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* Features Section */
+.features {
+  
+  margin: 20px;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+}
+
+.feature-btn {
+  display: block;
+  width: 220px;
+  margin: 10px auto;
+  padding: 12px;
+  border-radius: 25px;
+  border: 2px solid #007bff;
+  background-color: #eaf3ff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.feature-btn:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+/* React Form Styles */
+.form input, 
+.form button {
+  margin: 10px;
+  padding: 10px;
+  width: 250px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.form button {
+  background-color: #4CAF50;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form button:hover {
+  background-color: #45a049;
+}
+
+/* Results Section */
+.results {
+  background: rgba(255, 255, 255, 0.9);
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+/* Footer / Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  background-color: #2e8b57;
+  padding: 15px 30px;
+  color: white;
+  margin-top: auto;
+}
+
+.brand-title {
+  font-size: 27px;
+  font-weight: bold;
+  margin-right: 286px;
+}
+
+.nav-right {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-right a {
+  padding: 0px 66px;
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.nav-right a:hover {
+  color: #ffd700;
+}
+
+/* Feature Form Box */
+.feature-form {
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  border-radius: 10px;
+}
